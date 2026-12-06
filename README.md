@@ -24,5 +24,5 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/v3-about-phone.svg">
-  <img src="assets/v3-about.svg" width="100%" alt="About. Now: Embedded Engineer Intern, Alfaleus Technologies, Hyderabad. Study: B.Tech CSE, VIT-AP University, 2023 to 2027. Led: Microsoft Student Chapter, Best Student Chapter, Fall 2025. From: Bhilai, Chhattisgarh, India.">
+  <img src="assets/v3-about.svg" width="100%" alt="About. Former intern: Alfaleus Technologies, Embedded Engineer Intern, Jul to Nov 2026. Study: B.Tech CSE, VIT-AP University, 2023 to 2027. Led: Microsoft Student Chapter, Best Student Chapter, Fall 2025. From: Bhilai, Chhattisgarh, India.">
 </picture>

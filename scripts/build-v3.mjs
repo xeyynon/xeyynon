@@ -429,7 +429,7 @@ ${T.line(value, { face: "display-600", size: value.length > 22 ? 14.5 : 17, x: 5
 // ---- 4. About: glass tiles ----------------------------------------------------------------
 
 const ABOUT = [
-  { label: "Now", value: "Embedded Engineer Intern", sub: "Alfaleus Technologies, Hyderabad" },
+  { label: "Former intern", value: "Alfaleus Technologies", sub: "Embedded Engineer Intern · Jul → Nov 2026" },
   { label: "Study", value: "B.Tech CSE", sub: "VIT-AP University · 2023 → 2027" },
   { label: "Led", value: "Microsoft Student Chapter", sub: "Best Student Chapter, Fall 2025" },
   { label: "From", value: "Bhilai", sub: "Chhattisgarh, India" },
