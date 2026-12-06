@@ -403,10 +403,24 @@ ${REDUCED}`
 
 // ---- 3. Link keys -----------------------------------------------------------------------
 
-function miniBall(x, y, r) {
-  return `<circle cx="${x}" cy="${y}" r="${r * 1.9}" fill="url(#kaura)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#kball)"/><ellipse cx="${x - r * 0.35}" cy="${y - r * 0.4}" rx="${r * 0.32}" ry="${r * 0.2}" fill="${C.goldLight}" opacity="0.9"/>`;
+// Each key shows what it opens, in a gold line drawing beside its label. A gold
+// ball used to sit here, the same on every key, so it told the reader nothing
+// (2026-12-06). Icons beside a visible label are what help people find the
+// right link (NN/g); LinkedIn's own logo is not used, because its brand rules
+// allow only the unaltered file, so it gets a profile card instead.
+const KEY_ICONS = {
+  // a globe: the website
+  Portfolio: `<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>`,
+  // a profile card: the LinkedIn profile
+  LinkedIn: `<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="2"/><path d="M5.8 16c.6-1.7 1.7-2.4 3.2-2.4s2.6.7 3.2 2.4M15 10h3.5M15 14h3.5"/>`,
+  // an envelope: email
+  Email: `<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7.2 12 13.2l8.4-6"/>`,
+};
+function keyIcon(label, cx, cy, size) {
+  const k = size / 24;
+  return `<g transform="translate(${cx - size / 2} ${cy - size / 2}) scale(${k})" fill="none" stroke="${C.gold}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${KEY_ICONS[label]}</g>`;
 }
-const keyDefs = `<radialGradient id="kball" cx="0.35" cy="0.3" r="0.78"><stop offset="0" stop-color="${C.goldLight}"/><stop offset="0.35" stop-color="${C.gold}"/><stop offset="1" stop-color="${C.giltDeep}"/></radialGradient><radialGradient id="kaura"><stop offset="0.4" stop-color="${C.gold}" stop-opacity="0.3"/><stop offset="1" stop-color="${C.gold}" stop-opacity="0"/></radialGradient><linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.ink}" stop-opacity="0.07"/><stop offset="0.5" stop-color="${C.ink}" stop-opacity="0"/></linearGradient>`;
+const keyDefs = `<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.ink}" stop-opacity="0.07"/><stop offset="0.5" stop-color="${C.ink}" stop-opacity="0"/></linearGradient>`;
 
 function key({ label, value, phone }) {
   const T = makeText();
@@ -414,13 +428,13 @@ function key({ label, value, phone }) {
     const w = 120;
     const h = 64;
     // the body first: the glyphs it uses are only known once it is laid out
-    const body = `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="17" fill="url(#sheen)"/>${miniBall(22, 32, 6)}${T.line(label, { face: "display-600", size: 15, x: 36, y: 37, fill: C.ink })}`;
+    const body = `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="17" fill="url(#sheen)"/>${keyIcon(label, 22, 32, 16)}${T.line(label, { face: "display-600", size: 15, x: 36, y: 37, fill: C.ink })}`;
     return svg(w, h, { title: label, defs: keyDefs + T.defs(), body });
   }
   const w = 280;
   const h = 76;
   const body = `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="17" fill="url(#sheen)"/>
-${miniBall(32, 38, 8)}
+${keyIcon(label, 32, 38, 22)}
 ${T.line(label.toUpperCase(), { face: "mono-500", size: 10.5, x: 54, y: 31, track: 2, fill: C.muted })}
 ${T.line(value, { face: "display-600", size: value.length > 22 ? 14.5 : 17, x: 54, y: 53, fill: C.ink })}`;
   return svg(w, h, { title: `${label}: ${value}`, defs: keyDefs + T.defs(), body });
