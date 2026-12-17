@@ -1,4 +1,4 @@
-<a href="https://suryapratik.vercel.app">
+<a href="https://suryapratik.dev">
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v3-hero-phone-still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/v3-hero-still.svg">
@@ -7,7 +7,7 @@
   </picture>
 </a>
 
-<a href="https://suryapratik.vercel.app/#projects">
+<a href="https://suryapratik.dev/#projects">
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v3-branches-phone-still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/v3-branches-still.svg">
@@ -17,7 +17,7 @@
 </a>
 
 <p align="center">
-  <a href="https://suryapratik.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/v3-key-portfolio-phone.svg"><img src="assets/v3-key-portfolio.svg" width="32%" alt="Portfolio: suryapratik.vercel.app"></picture></a>
+  <a href="https://suryapratik.dev"><picture><source media="(max-width: 600px)" srcset="assets/v3-key-portfolio-phone.svg"><img src="assets/v3-key-portfolio.svg" width="32%" alt="Portfolio: suryapratik.dev"></picture></a>
   <a href="https://www.linkedin.com/in/suryapratik/"><picture><source media="(max-width: 600px)" srcset="assets/v3-key-linkedin-phone.svg"><img src="assets/v3-key-linkedin.svg" width="32%" alt="LinkedIn: suryapratik"></picture></a>
   <a href="mailto:pratiksurya1207@gmail.com"><picture><source media="(max-width: 600px)" srcset="assets/v3-key-email-phone.svg"><img src="assets/v3-key-email.svg" width="32%" alt="Email: pratiksurya1207@gmail.com"></picture></a>
 </p>
