@@ -500,7 +500,7 @@ const files = {
   "v3-branches-still.svg": branches({ w: 900, h: 330, animated: false }),
   "v3-branches-phone.svg": branches({ w: 360, h: 340, animated: true, phone: true }),
   "v3-branches-phone-still.svg": branches({ w: 360, h: 340, animated: false, phone: true }),
-  "v3-key-portfolio.svg": key({ label: "Portfolio", value: "suryapratik.vercel.app" }),
+  "v3-key-portfolio.svg": key({ label: "Portfolio", value: "suryapratik.dev" }),
   "v3-key-linkedin.svg": key({ label: "LinkedIn", value: "suryapratik" }),
   "v3-key-email.svg": key({ label: "Email", value: "pratiksurya1207@gmail.com" }),
   "v3-key-portfolio-phone.svg": key({ label: "Portfolio", phone: true }),
