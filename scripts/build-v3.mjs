@@ -10,6 +10,7 @@
 // phones, with a still version of anything that moves for reduced motion.
 // Pure SVG: no script, no fonts to load, no external images.
 import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const OUT = new URL("../assets/", import.meta.url);
 const GLYPHS = JSON.parse(readFileSync(new URL("./fonts/glyphs.json", import.meta.url), "utf8"));
@@ -34,7 +35,7 @@ const AREAS = [
   { label: "Mobile", color: "#7B93E0" },
   { label: "Web & Backend", color: "#4FD8E0" },
   { label: "Cloud & DevOps", color: "#6FE07D" },
-  { label: "Languages", color: "#F2A65A" },
+  { label: "Languages", color: "#DA6D00" },
   { label: "Hardware", color: "#E8536B" },
 ];
 
@@ -264,6 +265,16 @@ function snitch(cx, cy, R, animated, spanK = 5.2) {
   };
 }
 
+/** The flight: it hovers, the wings beat, the glint moves. `R` is the ball. */
+const flight = (R) => `.hover{animation:hover 5.2s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:translate(0,0)}25%{transform:translate(6px,-7px)}50%{transform:translate(0,-3px)}75%{transform:translate(-6px,-8px)}}
+.flapR{animation:flapR .9s ease-in-out infinite}
+.flapL{animation:flapL .9s ease-in-out infinite}
+@keyframes flapR{0%,100%{transform:rotate(0)}50%{transform:rotate(-13deg) scaleY(.92)}}
+@keyframes flapL{0%,100%{transform:rotate(0)}50%{transform:rotate(13deg) scaleY(.92)}}
+.glint{animation:glint 4s ease-in-out infinite}
+@keyframes glint{0%,100%{transform:translate(0,0) rotate(-28deg);transform-box:fill-box;transform-origin:center}50%{transform:translate(${R * 0.55}px,${R * 0.1}px) rotate(-28deg);transform-box:fill-box;transform-origin:center}}`;
+
 function hero({ w, h, animated, phone }) {
   const T = makeText();
   const r = rng(11);
@@ -290,14 +301,7 @@ function hero({ w, h, animated, phone }) {
     wx += T.width(word, "display-600", ws) + gap;
   });
   const style = animated
-    ? `.hover{animation:hover 5.2s ease-in-out infinite}
-@keyframes hover{0%,100%{transform:translate(0,0)}25%{transform:translate(6px,-7px)}50%{transform:translate(0,-3px)}75%{transform:translate(-6px,-8px)}}
-.flapR{animation:flapR .9s ease-in-out infinite}
-.flapL{animation:flapL .9s ease-in-out infinite}
-@keyframes flapR{0%,100%{transform:rotate(0)}50%{transform:rotate(-13deg) scaleY(.92)}}
-@keyframes flapL{0%,100%{transform:rotate(0)}50%{transform:rotate(13deg) scaleY(.92)}}
-.glint{animation:glint 4s ease-in-out infinite}
-@keyframes glint{0%,100%{transform:translate(0,0) rotate(-28deg);transform-box:fill-box;transform-origin:center}50%{transform:translate(${R * 0.55}px,${R * 0.1}px) rotate(-28deg);transform-box:fill-box;transform-origin:center}}
+    ? `${flight(R)}
 .tw{animation:tw 4.5s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.15}50%{opacity:.8}}
 .word{fill:${C.ink};animation:light 9s ease-in-out infinite}
@@ -491,28 +495,33 @@ function about({ phone }) {
 
 // ---- Write everything --------------------------------------------------------------------
 
-const files = {
-  "v3-hero.svg": hero({ w: 900, h: 450, animated: true }),
-  "v3-hero-still.svg": hero({ w: 900, h: 450, animated: false }),
-  "v3-hero-phone.svg": hero({ w: 360, h: 380, animated: true, phone: true }),
-  "v3-hero-phone-still.svg": hero({ w: 360, h: 380, animated: false, phone: true }),
-  "v3-branches.svg": branches({ w: 900, h: 330, animated: true }),
-  "v3-branches-still.svg": branches({ w: 900, h: 330, animated: false }),
-  "v3-branches-phone.svg": branches({ w: 360, h: 340, animated: true, phone: true }),
-  "v3-branches-phone-still.svg": branches({ w: 360, h: 340, animated: false, phone: true }),
-  "v3-key-portfolio.svg": key({ label: "Portfolio", value: "suryapratik.dev" }),
-  "v3-key-linkedin.svg": key({ label: "LinkedIn", value: "suryapratik" }),
-  "v3-key-email.svg": key({ label: "Email", value: "pratiksurya1207@gmail.com" }),
-  "v3-key-portfolio-phone.svg": key({ label: "Portfolio", phone: true }),
-  "v3-key-linkedin-phone.svg": key({ label: "LinkedIn", phone: true }),
-  "v3-key-email-phone.svg": key({ label: "Email", phone: true }),
-  "v3-about.svg": about({ phone: false }),
-  "v3-about-phone.svg": about({ phone: true }),
-};
-let total = 0;
-for (const [name, content] of Object.entries(files)) {
-  writeFileSync(new URL(name, OUT), content);
-  total += content.length;
-  console.log(name.padEnd(30), (content.length / 1024).toFixed(1), "KB");
+export { C, AREAS, OUT, r2, mix, makeText, stone, svg, rng, snitch, flight, REDUCED };
+
+// build-v4.mjs borrows the drawing code above, so only write when run directly.
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const files = {
+    "v3-hero.svg": hero({ w: 900, h: 450, animated: true }),
+    "v3-hero-still.svg": hero({ w: 900, h: 450, animated: false }),
+    "v3-hero-phone.svg": hero({ w: 360, h: 380, animated: true, phone: true }),
+    "v3-hero-phone-still.svg": hero({ w: 360, h: 380, animated: false, phone: true }),
+    "v3-branches.svg": branches({ w: 900, h: 330, animated: true }),
+    "v3-branches-still.svg": branches({ w: 900, h: 330, animated: false }),
+    "v3-branches-phone.svg": branches({ w: 360, h: 340, animated: true, phone: true }),
+    "v3-branches-phone-still.svg": branches({ w: 360, h: 340, animated: false, phone: true }),
+    "v3-key-portfolio.svg": key({ label: "Portfolio", value: "suryapratik.dev" }),
+    "v3-key-linkedin.svg": key({ label: "LinkedIn", value: "suryapratik" }),
+    "v3-key-email.svg": key({ label: "Email", value: "pratiksurya1207@gmail.com" }),
+    "v3-key-portfolio-phone.svg": key({ label: "Portfolio", phone: true }),
+    "v3-key-linkedin-phone.svg": key({ label: "LinkedIn", phone: true }),
+    "v3-key-email-phone.svg": key({ label: "Email", phone: true }),
+    "v3-about.svg": about({ phone: false }),
+    "v3-about-phone.svg": about({ phone: true }),
+  };
+  let total = 0;
+  for (const [name, content] of Object.entries(files)) {
+    writeFileSync(new URL(name, OUT), content);
+    total += content.length;
+    console.log(name.padEnd(30), (content.length / 1024).toFixed(1), "KB");
+  }
+  console.log("total".padEnd(30), (total / 1024).toFixed(1), "KB");
 }
-console.log("total".padEnd(30), (total / 1024).toFixed(1), "KB");

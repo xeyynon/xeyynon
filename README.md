@@ -1,28 +1,11 @@
-<a href="https://suryapratik.dev">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v3-hero-phone-still.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/v3-hero-still.svg">
-    <source media="(max-width: 600px)" srcset="assets/v3-hero-phone.svg">
-    <img src="assets/v3-hero.svg" width="100%" alt="Surya Pratik. A Golden Snitch with glass wings above the name, and three words: Learning. Building. Improving.">
-  </picture>
-</a>
-
-<a href="https://suryapratik.dev/#projects">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v3-branches-phone-still.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/v3-branches-still.svg">
-    <source media="(max-width: 600px)" srcset="assets/v3-branches-phone.svg">
-    <img src="assets/v3-branches.svg" width="100%" alt="Six areas of work, one branch each: one line splits into AI / ML, Mobile, Web and Backend, Cloud and DevOps, Languages and Hardware.">
-  </picture>
-</a>
+<details>
+<summary><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v4-letter-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/v4-letter-still.svg"><source media="(max-width: 600px)" srcset="assets/v4-letter-phone.svg"><img src="assets/v4-letter.svg" width="100%" alt="Surya Pratik. Learning. Building. Improving. A sealed letter: B.Tech CSE at VIT-AP University, 2023 to 2027; intern at Alfaleus Technologies, 2026. Open it for the map of projects."></picture></summary>
+<p><a href="https://suryapratik.dev/projects/lifi-data-transmission-system"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v4-room-li-fi-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/v4-room-li-fi-still.svg"><source media="(max-width: 600px)" srcset="assets/v4-room-li-fi-phone.svg"><img src="assets/v4-room-li-fi.svg" align="top" width="50%" alt="Li-Fi"></picture></a><a href="https://suryapratik.dev/projects/orca"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v4-room-orca-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/v4-room-orca-still.svg"><source media="(max-width: 600px)" srcset="assets/v4-room-orca-phone.svg"><img src="assets/v4-room-orca.svg" align="top" width="50%" alt="ORCA"></picture></a><a href="https://suryapratik.dev/projects/flowiq"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v4-room-flowiq-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/v4-room-flowiq-still.svg"><source media="(max-width: 600px)" srcset="assets/v4-room-flowiq-phone.svg"><img src="assets/v4-room-flowiq.svg" align="top" width="50%" alt="FlowIQ"></picture></a><a href="https://suryapratik.dev/projects/ecox-industrial-safety"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v4-room-ecox-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/v4-room-ecox-still.svg"><source media="(max-width: 600px)" srcset="assets/v4-room-ecox-phone.svg"><img src="assets/v4-room-ecox.svg" align="top" width="50%" alt="EcoX"></picture></a><a href="https://suryapratik.dev/projects/dukaan-dost"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v4-room-dukaan-dost-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/v4-room-dukaan-dost-still.svg"><source media="(max-width: 600px)" srcset="assets/v4-room-dukaan-dost-phone.svg"><img src="assets/v4-room-dukaan-dost.svg" align="top" width="50%" alt="Dukaan Dost"></picture></a><a href="https://suryapratik.dev/projects/isocode-knitwear"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v4-room-knitwear-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/v4-room-knitwear-still.svg"><source media="(max-width: 600px)" srcset="assets/v4-room-knitwear-phone.svg"><img src="assets/v4-room-knitwear.svg" align="top" width="50%" alt="Knitwear"></picture></a><a href="https://suryapratik.dev/projects/human-presence-detection"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v4-room-csi-sense-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/v4-room-csi-sense-still.svg"><source media="(max-width: 600px)" srcset="assets/v4-room-csi-sense-phone.svg"><img src="assets/v4-room-csi-sense.svg" align="top" width="50%" alt="CSI-Sense"></picture></a><a href="https://suryapratik.dev/projects/kindofui"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/v4-room-kindofui-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/v4-room-kindofui-still.svg"><source media="(max-width: 600px)" srcset="assets/v4-room-kindofui-phone.svg"><img src="assets/v4-room-kindofui.svg" align="top" width="50%" alt="kindofui"></picture></a></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/v4-legend-phone.svg"><img src="assets/v4-legend.svg" width="100%" alt="The six areas: AI / ML, Mobile, Web and Backend, Cloud and DevOps, Languages, Hardware."></picture></p>
+</details>
 
 <p align="center">
   <a href="https://suryapratik.dev"><picture><source media="(max-width: 600px)" srcset="assets/v3-key-portfolio-phone.svg"><img src="assets/v3-key-portfolio.svg" width="32%" alt="Portfolio: suryapratik.dev"></picture></a>
   <a href="https://www.linkedin.com/in/suryapratik/"><picture><source media="(max-width: 600px)" srcset="assets/v3-key-linkedin-phone.svg"><img src="assets/v3-key-linkedin.svg" width="32%" alt="LinkedIn: suryapratik"></picture></a>
   <a href="mailto:pratiksurya1207@gmail.com"><picture><source media="(max-width: 600px)" srcset="assets/v3-key-email-phone.svg"><img src="assets/v3-key-email.svg" width="32%" alt="Email: pratiksurya1207@gmail.com"></picture></a>
 </p>
-
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/v3-about-phone.svg">
-  <img src="assets/v3-about.svg" width="100%" alt="About. Former intern: Alfaleus Technologies, Embedded Engineer Intern, Jul to Nov 2026. Study: B.Tech CSE, VIT-AP University, 2023 to 2027. Led: Microsoft Student Chapter, Best Student Chapter, Fall 2025. From: Bhilai, Chhattisgarh, India.">
-</picture>
